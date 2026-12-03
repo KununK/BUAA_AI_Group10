@@ -1,0 +1,9 @@
+{
+  "destination": "outputs/va_conflict_v7/sft_final/run_config.json",
+  "config": {
+    "split": "val",
+    "adapter_sha256": "13fe1ecf631d4b9e4155322c800ab493427efa85ec7efb0dd086c8514a0576d1",
+    "dataset_sha256": "1a0f1459dc8a1282489df2ac3e0f2b4d897148dbc5d288bd31cabdbbd5c6ef52",
+    "frozen_reference_sha256": "a2746b1b2615d1bdc9e5ee5e8498620f68257304952e5ebb3e154531b1977ec8"
+  }
+}

@@ -2,6 +2,9 @@
 /Dataset/
 /Dataset.zip
 
+# Course-only report with private video frames and annotated examples
+/report/
+
 # Environments and download caches
 /.venv/
 /.uv-cache/

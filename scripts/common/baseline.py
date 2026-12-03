@@ -20,7 +20,7 @@ import time
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = "/data/vlm/.cache/huggingface/hub/models--Qwen--Qwen2.5-Omni-7B/snapshots/ae9e1690543ffd5c0221dc27f79834d0294cba00"
+MODEL = os.environ.get("OMNI_MODEL_PATH", "/data/vlm/.cache/huggingface/hub/models--Qwen--Qwen2.5-Omni-7B/snapshots/ae9e1690543ffd5c0221dc27f79834d0294cba00")
 EMOTIONS = ("positive", "negative", "neutral")
 LABEL_SETS = {"ternary": EMOTIONS, "binary": ("positive", "negative")}
 CSV_FIELDS = ["sample_id", "pred_emotion", "is_uncertain", "clarifying_question"]

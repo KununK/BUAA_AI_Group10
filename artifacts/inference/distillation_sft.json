@@ -1,0 +1,9 @@
+{
+  "destination": "outputs/distill_omni_v3/evaluation/teacher_800_fused/run_config.json",
+  "config": {
+    "split": "val",
+    "adapter_sha256": "d0741970a9eea42caae04ff33e45d882305590b40560165a033354aab60b510b",
+    "dataset_sha256": "1a0f1459dc8a1282489df2ac3e0f2b4d897148dbc5d288bd31cabdbbd5c6ef52",
+    "threshold": 0.07585817575454712
+  }
+}

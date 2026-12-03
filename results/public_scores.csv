@@ -1,0 +1,8 @@
+stage,kaggle_public_score
+Omni baseline,0.56789
+推理优化,0.77091
+GRPO,0.90261
+对照 SFT,0.93772
+蒸馏 SFT,0.93786
+单模型方案,0.93876
+多模型方案,0.94958

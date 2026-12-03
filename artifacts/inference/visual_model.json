@@ -1,0 +1,9 @@
+{
+  "destination": "outputs/vision_omni_v4_joint/evaluation/vision_800_fused/run_config.json",
+  "config": {
+    "split": "val",
+    "adapter_sha256": "6c79959c55053d18078d426c470905198f6ea3632d39b4e12a65cf7c496a43e1",
+    "dataset_sha256": "1a0f1459dc8a1282489df2ac3e0f2b4d897148dbc5d288bd31cabdbbd5c6ef52",
+    "threshold": 0.07585817575454712
+  }
+}

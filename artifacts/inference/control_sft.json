@@ -1,0 +1,9 @@
+{
+  "destination": "outputs/distill_omni_v3/evaluation/control_800_fused/run_config.json",
+  "config": {
+    "split": "val",
+    "adapter_sha256": "f226c6bb5971fafb9026bb98f4be8fa9493e20a4a3bbdf4b4d3160feccb2fe5a",
+    "dataset_sha256": "1a0f1459dc8a1282489df2ac3e0f2b4d897148dbc5d288bd31cabdbbd5c6ef52",
+    "threshold": 0.037326883524656296
+  }
+}

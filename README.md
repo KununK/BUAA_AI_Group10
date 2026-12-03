@@ -69,6 +69,14 @@
 
 验证集用于模型选择与决策门限调整。决策优化采用按视频分组的五折交叉验证，测试阶段使用验证集确定的门限。Kaggle Public 分数来自实际提交反馈。
 
+## 结果展示
+
+[验证集指标 CSV](results/validation_metrics.csv) · [Kaggle Public 分数 CSV](results/public_scores.csv) · [评价口径](results/README.md)
+
+![Kaggle Public 结果](results/public_scores.png)
+
+![各阶段验证指标](results/validation_metrics.png)
+
 ## 目录结构
 
 ```text
@@ -80,7 +88,8 @@
 │   ├── common/            # 模型加载、提示词、媒体处理与公共工具
 │   ├── data/              # 数据准备、音轨提取与预处理
 │   ├── train/             # SFT、GRPO 与专项训练
-│   └── eval/              # 推理、指标计算与提交文件导出
+│   ├── eval/              # 推理、指标计算与提交文件导出
+│   └── demo/              # 本地网页与澄清对话
 ├── Dataset/               # 本地数据
 ├── outputs/               # 训练权重、日志和推理结果
 └── LlamaFactory/          # 本地框架源码
@@ -99,7 +108,15 @@ git -C LlamaFactory checkout c683e59edd8f893abc5e1403184a1d0644817d2a
 uv pip install -r requirements.txt -e ./LlamaFactory
 ```
 
-下载基座模型并准备课程数据，将模型路径与本机数据路径填入相应配置。公共推理模块的模型位置在 `scripts/common/baseline.py` 中配置。
+下载基座模型并准备课程数据。公共推理模块支持环境变量 `OMNI_MODEL_PATH`，路径配置工具会将训练 YAML 中的数据、权重与输出路径转换为当前检出的本机路径：
+
+```bash
+hf download Qwen/Qwen2.5-Omni-7B --local-dir models/Qwen2.5-Omni-7B
+export OMNI_MODEL_PATH="$PWD/models/Qwen2.5-Omni-7B"
+python tools/configure_local.py --model models/Qwen2.5-Omni-7B
+```
+
+配置工具同时安装已保存的推理门限与权重校验元信息。运行选定方案的 Demo 还需要将匹配的本地 adapter 放到代码约定的输出目录，目录对应关系见 `scripts/eval/test_submissions.py` 的 `STAGES`。新训练权重需要重新验证和生成匹配的门限。
 
 ```text
 Dataset/
@@ -154,6 +171,23 @@ python -m scripts.eval.fuse --help
 ```csv
 sample_id,pred_emotion,is_uncertain,clarifying_question
 ```
+
+## 交互式 Demo
+
+上传视频或载入验证集示例，选择画面—台词或画面—音频模式，即可并排查看原始模型与后训练模型的判断。模型提出澄清问题后，填写回答并更新结果。页面支持单模型方案、多模型方案切换，以及分析记录导出。
+
+```bash
+source .venv/bin/activate
+CUDA_VISIBLE_DEVICES=0 python -m scripts.demo.app --port 7860
+```
+
+浏览器访问 `http://127.0.0.1:7860`。远程服务器可通过 SSH 转发端口，在个人电脑执行：
+
+```bash
+ssh -L 7860:127.0.0.1:7860 user@server
+```
+
+首次分析会加载本地模型。Demo 使用已有训练权重与验证集决策门限，视频和对话记录保存在本机 `outputs/demo/`。
 
 ## 数据说明
 
